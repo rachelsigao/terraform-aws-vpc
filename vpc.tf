@@ -27,7 +27,7 @@ resource "aws_internet_gateway" "main" {
 }
 
 # Subnet
-# Public : roboshop-dev-public-az1, roboshop-dev-public-az2
+# Public Subnets : roboshop-dev-public-az1, roboshop-dev-public-az2
 resource "aws_subnet" "public" {
   count      = length(var.public_subnet_cidrs)
   vpc_id     = aws_vpc.main.id
@@ -44,7 +44,7 @@ resource "aws_subnet" "public" {
     }
   )
 }
-# Private : roboshop-dev-private-az1, roboshop-dev-private-az2
+# Private Subnets : roboshop-dev-private-az1, roboshop-dev-private-az2
 resource "aws_subnet" "private" {
   count      = length(var.private_subnet_cidrs)
   vpc_id     = aws_vpc.main.id
@@ -60,7 +60,7 @@ resource "aws_subnet" "private" {
     }
   )
 }
-# Database : roboshop-dev-database-az1, roboshop-dev-database-az2
+# Database Subnets : roboshop-dev-database-az1, roboshop-dev-database-az2
 resource "aws_subnet" "database" {
   count      = length(var.database_subnet_cidrs)
   vpc_id     = aws_vpc.main.id
