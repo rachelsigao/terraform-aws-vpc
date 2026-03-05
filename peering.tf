@@ -12,7 +12,7 @@ resource "aws_vpc_peering_connection" "default" {
     allow_remote_vpc_dns_resolution = true
   }
 
-  auto_accept = true
+  auto_accept = true # since both vpcs are in same account, we can auto accept the peering connection. 
 
   tags = merge(
     var.vpc_peering_tags,
@@ -23,20 +23,22 @@ resource "aws_vpc_peering_connection" "default" {
   )
 }
 
+# Adding peering connection to route tables. 
+# Public route table 
 resource "aws_route" "public_peering" {
   count                     = var.is_peering_required ? 1 : 0
   route_table_id            = aws_route_table.public.id
   destination_cidr_block    = data.aws_vpc.default.cidr_block
   vpc_peering_connection_id = aws_vpc_peering_connection.default[count.index].id
 }
-
+# Private route table 
 resource "aws_route" "private_peering" {
   count                     = var.is_peering_required ? 1 : 0
   route_table_id            = aws_route_table.private.id
   destination_cidr_block    = data.aws_vpc.default.cidr_block
   vpc_peering_connection_id = aws_vpc_peering_connection.default[count.index].id
 }
-
+# Database route table
 resource "aws_route" "database_peering" {
   count                     = var.is_peering_required ? 1 : 0
   route_table_id            = aws_route_table.database.id

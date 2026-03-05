@@ -13,3 +13,8 @@ output "private_subnet_ids" {
 output "database_subnet_ids" {
   value = aws_subnet.database[*].id
 }
+
+# to display the availability zones information in output for reference.
+output "azs_info" {
+    value = data.aws_availability_zones.available
+}
